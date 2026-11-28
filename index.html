@@ -229,8 +229,9 @@ function stepsBar(){
 function miniBtn(cls,act,icon,label,note){
   return `<button class="btn ${cls}" style="margin:6px 0;padding:14px 8px;font-size:16px;gap:4px" data-act="${act}"><div class="ic" style="width:40px;height:40px;font-size:18px">${icon}</div>${label}<span style="font-size:12px;font-weight:400;opacity:.85">${note}</span></button>`;
 }
+function slowRate(){ return S.step===2 ? 0.5 : 0.75; } // step 2 (copying) gets half speed
 function slowChip(){
-  return `<div class="chips" style="justify-content:center;margin-top:-4px"><div class="chip ${S.slow?'on':''}" data-act="slow">🐢 Slow-mo reverse ${S.slow?'on':'off'}</div></div>`;
+  return `<div class="chips" style="justify-content:center;margin-top:-4px"><div class="chip ${S.slow?'on':''}" data-act="slow">🐢 Slow-mo reverse (${S.step===2?"½":"¾"} speed) ${S.slow?'on':'off'}</div></div>`;
 }
 function errBox(){ return S.error?`<div class="err">${S.error}</div>`:""; }
 
@@ -444,7 +445,7 @@ document.addEventListener("click",e=>{
     case "hide": S.revealed=false; break;
     case "rec": toggleRec(el.dataset.slot); return;
     case "playO": if(S.original) play(S.original); return;
-    case "playOR": if(S.originalRev) play(S.originalRev, null, S.slow?0.75:1); return;
+    case "playOR": if(S.originalRev) play(S.originalRev, null, S.slow?slowRate():1); return;
     case "slow": S.slow=!S.slow; break;
     case "skip": S.skips++; newTurn(); S.screen="play"; S.step=1; S.revealed=true; break;
     case "playMR": if(S.mimicRev) play(S.mimicRev); return;
