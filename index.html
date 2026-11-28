@@ -133,8 +133,32 @@ function reverseBuffer(b){
   }
   return out;
 }
+/* Turn a clip into a WAV file so the browser's audio player can play it */
+const wavCache = new WeakMap();
+function toWavUrl(b){
+  if(wavCache.has(b)) return wavCache.get(b);
+  const ch=b.numberOfChannels, n=b.length, data=new DataView(new ArrayBuffer(44+n*ch*2));
+  const str=(o,s)=>{ for(let i=0;i<s.length;i++) data.setUint8(o+i,s.charCodeAt(i)); };
+  str(0,"RIFF"); data.setUint32(4,36+n*ch*2,true); str(8,"WAVE"); str(12,"fmt ");
+  data.setUint32(16,16,true); data.setUint16(20,1,true); data.setUint16(22,ch,true);
+  data.setUint32(24,b.sampleRate,true); data.setUint32(28,b.sampleRate*ch*2,true);
+  data.setUint16(32,ch*2,true); data.setUint16(34,16,true); str(36,"data"); data.setUint32(40,n*ch*2,true);
+  const chans=[...Array(ch)].map((_,c)=>b.getChannelData(c));
+  for(let i=0,o=44;i<n;i++) for(let c=0;c<ch;c++,o+=2){ const v=Math.max(-1,Math.min(1,chans[c][i])); data.setInt16(o,v<0?v*0x8000:v*0x7fff,true); }
+  const url=URL.createObjectURL(new Blob([data],{type:"audio/wav"}));
+  wavCache.set(b,url); return url;
+}
 function play(buffer, onEnd, rate){
   stopPlay();
+  if(rate && rate!==1){
+    // Slow-mo: the audio element stretches the tempo but keeps the pitch
+    const el = new Audio(toWavUrl(buffer));
+    el.preservesPitch = el.webkitPreservesPitch = el.mozPreservesPitch = true;
+    el.playbackRate = rate;
+    const h = { stop(){ el.pause(); } };
+    el.onended = ()=>{ if(playing===h){ playing=null; onEnd&&onEnd(); } };
+    el.play().catch(()=>{}); playing = h; return;
+  }
   const s = ctx().createBufferSource();
   s.buffer = buffer; s.playbackRate.value = rate||1; s.connect(ctx().destination);
   s.onended = ()=>{ if(playing===s){ playing=null; onEnd&&onEnd(); } };

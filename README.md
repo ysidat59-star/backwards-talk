@@ -23,7 +23,7 @@ with the Web Audio API. The microphone only works over https (or from a local fi
 - **Game modes:** Teams (2–8 teams) or Solo (2–8 players, each for themselves), plus Free play (record anything, hear it backwards).
 - **Solo scoring:** the player who guesses first and the performer each get +1.
 - **Categories:** Celebrities, Phrases (100 short everyday phrases), Long Phrases (100 sayings of 3–6 words), Films & TV, Food & Drink, Animals, Family & Home, Places.
-- **During a round:** New card button in step 1, and a slow-mo (0.75×) option for the reversed clip.
+- **During a round:** New card button in step 1, and a slow-mo (0.75×) option for the reversed clip — slower tempo, same pitch (plays through an audio element with `preservesPitch`).
 - **Result screen:** replays all four clips, labelled 1–4: Original, Original reversed, The copy, Copy flipped back.
 - **Game review:** the winner screen shows a review card: rounds, cards guessed and success rate, best performer (and sharpest ear in Solo), toughest category, cards swapped, a per-team table, and a round-by-round list (tap to open).
 - **Memory:** teams, scores and settings survive a reload (stored in `localStorage`), and the screen stays awake during a game.
