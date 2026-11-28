@@ -32,5 +32,5 @@ his phone; further changes are whatever he asks for next.
 
 ## Next steps
 1. Ask Yusuf what he wants changed. If it's cards, ask which ones are odd and edit `BANK` in `index.html`.
-2. After any change: check the script syntax, then commit and push to `main`. Wait for the Pages build (`gh api
+2. After any change: check the script syntax, then commit and push to `main` (on 28 Nov commits reached GitHub without a manual push — likely an auto-push on this machine; check `git ls-remote origin main` before pushing). Wait for the Pages build (`gh api
    repos/ysidat59-star/backwards-talk/pages/builds/latest`) and confirm the live URL serves it before saying it's live.
