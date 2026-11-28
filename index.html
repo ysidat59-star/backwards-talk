@@ -59,6 +59,19 @@
   .tabs button{flex:1;border:0;background:none;color:var(--muted);padding:11px;font-size:16px;font-weight:600;border-radius:10px}
   .tabs button.on{background:var(--purple);color:#fff}
   .big-emoji{font-size:64px;text-align:center;margin:6px 0}
+  .review .stats{display:flex;gap:8px;margin:4px 0 12px}
+  .review .stats div{flex:1;background:#18143a;border-radius:14px;padding:10px;text-align:center}
+  .review .stats b{display:block;font-size:26px}
+  .review .stats span{font-size:13px;color:var(--muted)}
+  .review .hl div{padding:6px 0;font-size:15px}
+  .review table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+  .review th{color:var(--muted);font-weight:600;font-size:13px;text-align:center;padding:6px 4px}
+  .review td{text-align:center;padding:8px 4px;border-top:1px solid #3a3466}
+  .review th:first-child,.review td:first-child{text-align:left}
+  .review summary{cursor:pointer;color:var(--yellow);font-weight:600;padding:8px 0}
+  .review ol{margin:6px 0 0;padding-left:22px}
+  .review li{padding:6px 0;border-top:1px solid #3a3466}
+  .review li small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -68,8 +81,8 @@
 /* ---------------- Word bank ---------------- */
 const BANK = {
   "Celebrities": ["David Beckham","Gordon Ramsay","Taylor Swift","Ed Sheeran","Harry Styles","Adele","Lionel Messi","Cristiano Ronaldo","Marcus Rashford","Mo Salah","Kim Kardashian","Dwayne Johnson","Tom Cruise","Beyoncé","Rihanna","Drake","Stormzy","KSI","Simon Cowell","David Attenborough","Oprah Winfrey","Elon Musk","Lewis Hamilton","Emma Watson","Daniel Radcliffe","Kanye West","Snoop Dogg","Mr Bean","Jeremy Clarkson","Billie Eilish","Dua Lipa","Holly Willoughby","Gary Lineker","Ant and Dec","Bruno Mars","Will Smith","Leonardo DiCaprio","Jamie Oliver","Usain Bolt","Mr Beast"],
-  "Phrases": ["Happy birthday","I love you","See you later","What's for dinner","Put the kettle on","It's raining cats and dogs","Easy peasy lemon squeezy","Don't be a muppet","Fancy a cuppa","Break a leg","Piece of cake","Bob's your uncle","Once upon a time","Hello my name is","Where are my keys","Are we there yet","Good morning everyone","I need a holiday","Better late than never","Time for bed","Not my problem","You're having a laugh","Cheers mate","Who let the dogs out","Keep calm and carry on","Pardon my French","The early bird catches the worm","Shut the front door","Back in a minute","Winner winner chicken dinner"],
-  "Long Phrases": ["Actions speak louder than words","Don't count your chickens","Every cloud has a silver lining","Kill two birds with one stone","The ball is in your court","Under the weather","Bite the bullet","Hit the nail on the head","Once in a blue moon","When pigs fly","Don't cry over spilt milk","Beat around the bush","Barking up the wrong tree","Curiosity killed the cat","Two heads are better than one","Practice makes perfect","Time flies when you're having fun","An apple a day","Rome wasn't built in a day","No pain no gain","Out of sight out of mind","Money doesn't grow on trees","Home sweet home","All's well that ends well","Great minds think alike","Ignorance is bliss","Laughter is the best medicine","Two wrongs don't make a right","Speak of the devil","Cool as a cucumber","Over the moon","A blessing in disguise","Costs an arm and a leg","Let sleeping dogs lie","Go the extra mile","The grass is always greener","Look before you leap","Easy come easy go","Hold your horses","It takes two to tango","Every dog has its day","Slow and steady wins the race","Burning the midnight oil","On cloud nine","Through thick and thin","Variety is the spice of life","Absence makes the heart grow fonder","Birds of a feather","Honesty is the best policy","Spill the beans"],
+  "Phrases": ["Happy birthday","I love you","See you later","What's for dinner","Put the kettle on","It's raining cats and dogs","Easy peasy lemon squeezy","Don't be a muppet","Fancy a cuppa","Break a leg","Piece of cake","Bob's your uncle","Once upon a time","Hello my name is","Where are my keys","Are we there yet","Good morning everyone","I need a holiday","Better late than never","Time for bed","Not my problem","You're having a laugh","Cheers mate","Who let the dogs out","Keep calm and carry on","Pardon my French","The early bird catches the worm","Shut the front door","Back in a minute","Winner winner chicken dinner","Good night","Thank you very much","Excuse me","No way","Oh my days","Calm down","Let's go","I'm starving","What time is it","Hurry up","Not again","Leave me alone","I told you so","Give me a break","Look at that","Mind your head","Sorry I'm late","Hold on a sec","Take a seat","Nice to meet you","How are you","Long time no see","Happy new year","Merry Christmas","Congratulations","Good luck","Well done","Oh dear","Bless you","What a shame","Fair enough","No worries","Absolutely not","Over to you","Game over","Let it go","Show me the money","Two for one","Mind the gap","Ready steady go","Hip hip hooray","Nice one","Lovely jubbly","Can't be bothered","Don't touch that","I'm on my way","Is it lunchtime yet","Turn it up","It's freezing","What a goal","Off you go","Pass the salt","Say cheese","Best friends forever","Trick or treat","Rock paper scissors","Hide and seek","Knock knock","Who's there","Peekaboo","Abracadabra","Make a wish","Smile please","You've got mail","Beam me up","To infinity and beyond","I'll be back","Ready or not","Shotgun front seat","Wakey wakey"],
+  "Long Phrases": ["Actions speak louder than words","Don't count your chickens","Every cloud has a silver lining","Kill two birds with one stone","The ball is in your court","Under the weather","Bite the bullet","Hit the nail on the head","Once in a blue moon","When pigs fly","Don't cry over spilt milk","Beat around the bush","Barking up the wrong tree","Curiosity killed the cat","Two heads are better than one","Practice makes perfect","Time flies when you're having fun","An apple a day","Rome wasn't built in a day","No pain no gain","Out of sight out of mind","Money doesn't grow on trees","Home sweet home","All's well that ends well","Great minds think alike","Ignorance is bliss","Laughter is the best medicine","Two wrongs don't make a right","Speak of the devil","Cool as a cucumber","Over the moon","A blessing in disguise","Costs an arm and a leg","Let sleeping dogs lie","Go the extra mile","The grass is always greener","Look before you leap","Easy come easy go","Hold your horses","It takes two to tango","Every dog has its day","Slow and steady wins the race","Burning the midnight oil","On cloud nine","Through thick and thin","Variety is the spice of life","Absence makes the heart grow fonder","Birds of a feather","Honesty is the best policy","Spill the beans","A penny for your thoughts","Better safe than sorry","Look on the bright side","Fortune favours the brave","Haste makes waste","Knowledge is power","Like father like son","Many hands make light work","Necessity is the mother of invention","Practice what you preach","Patience is a virtue","There's no place like home","Strike while the iron is hot","Break the ice","Add fuel to the fire","Cut to the chase","Call it a day","Jump on the bandwagon","Miss the boat","Pulling your leg","Sit on the fence","Steal the show","The best of both worlds","Up in the air","A wild goose chase","Back to square one","Every little helps","Keep your chin up","Out of the blue","Rain on my parade","Throw in the towel","Water under the bridge","You win some you lose some","Never say never","Seeing is believing","Lightning never strikes twice","The more the merrier","Old habits die hard","Silence is golden","Life's too short","First come first served","Live and let live","Better the devil you know","All that glitters is not gold","Mind your own business","In the nick of time","Food for thought","Every second counts","Quit while you're ahead","It's not rocket science"],
   "Films & TV": ["Harry Potter","The Lion King","Star Wars","Toy Story","Finding Nemo","Jurassic Park","Frozen","Spider-Man","The Simpsons","Peaky Blinders","Only Fools and Horses","Love Island","EastEnders","Coronation Street","Doctor Who","Shrek","Titanic","Home Alone","Mean Girls","Stranger Things","The Office","Breaking Bad","Gavin and Stacey","Top Gear","Bake Off","Strictly Come Dancing","The Godfather","Mission Impossible","Fast and Furious","Pirates of the Caribbean"],
   "Food & Drink": ["Fish and chips","Spaghetti bolognese","Chicken tikka masala","Sunday roast","Full English breakfast","Cheese on toast","Beans on toast","Chocolate milkshake","Strawberry jam","Peanut butter","Pepperoni pizza","Chicken nuggets","Sticky toffee pudding","Bacon sandwich","Mashed potato","Ice cream sundae","Prawn cocktail crisps","Jaffa cakes","Mango lassi","Cup of tea"],
   "Animals": ["Elephant","Crocodile","Hippopotamus","Kangaroo","Giraffe","Penguin","Octopus","Chimpanzee","Rhinoceros","Flamingo","Hedgehog","Butterfly","Jellyfish","Polar bear","Golden retriever","Guinea pig","Peacock","Tarantula","Woodpecker","Killer whale"],
@@ -138,12 +151,13 @@ const S = {
   step:0, // 0 card, 1 record original, 2 record mimic, 3 guess, 4 result
   original:null, originalRev:null, mimic:null, mimicRev:null,
   recording:null, // which slot is recording
-  secs:0, error:null, screen:"setup", free:{orig:null,rev:null}, slow:false
+  secs:0, error:null, screen:"setup", free:{orig:null,rev:null}, slow:false,
+  history:[], skips:0 // every finished round this game, for the review card
 };
 
 /* Remember teams, scores and settings if the page reloads */
 function save(){
-  try{ localStorage.setItem("bt-state", JSON.stringify({teams:S.teams,scores:S.scores,turn:S.turn,target:S.target,solo:S.solo,cats:[...S.cats],inGame:S.screen!=="setup"&&S.screen!=="win"})); }catch(e){}
+  try{ localStorage.setItem("bt-state", JSON.stringify({teams:S.teams,scores:S.scores,turn:S.turn,target:S.target,solo:S.solo,cats:[...S.cats],history:S.history,skips:S.skips,inGame:S.screen!=="setup"&&S.screen!=="win"})); }catch(e){}
 }
 function load(){
   try{
@@ -151,6 +165,7 @@ function load(){
     S.teams=d.teams; S.target=d.target; S.solo=!!d.solo;
     S.scores=S.teams.map((_,i)=>(d.scores&&d.scores[i])||0); S.turn=(d.turn||0)%S.teams.length;
     const cats=(d.cats||[]).filter(c=>BANK[c]); if(cats.length) S.cats=new Set(cats);
+    S.history=Array.isArray(d.history)?d.history:[]; S.skips=d.skips||0;
     if(d.inGame) newTurn();
   }catch(e){}
 }
@@ -301,9 +316,40 @@ function render(){
     const table = S.teams.map((t,i)=>[t,S.scores[i]]).sort((x,y)=>y[1]-x[1]).map(([t,s])=>`${esc(t)}: ${s}`).join("<br>");
     a.innerHTML = header+`<div class="card" style="text-align:center"><div class="big-emoji">🏆</div>
       <h2>${title}</h2><p class="sub">${table}</p></div>
+      ${reviewCard()}
       <button class="btn yellow" data-act="again">Play again</button>
       <button class="link" data-act="menu">Back to setup</button>`;
   }
+}
+
+/* End-of-game overview: totals, highlights, per-player record, round by round */
+function reviewCard(){
+  const H=S.history; if(!H.length) return "";
+  const got=H.filter(r=>r.win).length, pct=Math.round(got/H.length*100);
+  const who=S.solo?'Player':'Team';
+  const rows=S.teams.map((t,i)=>{
+    const mine=H.filter(r=>r.p===i), ok=mine.filter(r=>r.win).length, ears=H.filter(r=>r.by===i).length;
+    return {t,i,turns:mine.length,ok,ears};
+  });
+  const best=(key,min)=>{ const top=Math.max(...rows.map(r=>r[key])); if(top<min) return null;
+    return rows.filter(r=>r[key]===top).map(r=>esc(r.t)).join(" & ")+` (${top})`; };
+  const perf=best("ok",1), ear=S.solo?best("ears",1):null;
+  const cats={}; H.forEach(r=>{ cats[r.cat]=cats[r.cat]||[0,0]; cats[r.cat][1]++; if(r.win) cats[r.cat][0]++; });
+  const tough=Object.entries(cats).filter(([,v])=>v[1]>=2).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])[0];
+  const hl=[
+    perf&&`🎭 Best performer: ${perf}`,
+    ear&&`👂 Sharpest ear: ${ear}`,
+    tough&&tough[1][0]<tough[1][1]&&`🧩 Toughest category: ${esc(tough[0])} (${tough[1][0]}/${tough[1][1]} guessed)`,
+    S.skips&&`🔄 Cards swapped: ${S.skips}`
+  ].filter(Boolean);
+  return `<div class="card review"><h2>Game review</h2>
+    <div class="stats"><div><b>${H.length}</b><span>rounds</span></div><div><b>${got}</b><span>guessed</span></div><div><b>${pct}%</b><span>success</span></div></div>
+    ${hl.length?`<div class="hl">${hl.map(x=>`<div>${x}</div>`).join("")}</div>`:""}
+    <table><tr><th>${who}</th><th>Turns</th><th>Got across</th>${S.solo?'<th>Guessed right</th>':''}</tr>
+      ${rows.map(r=>`<tr><td>${esc(r.t)}</td><td>${r.turns}</td><td>${r.ok}</td>${S.solo?`<td>${r.ears}</td>`:''}</tr>`).join("")}</table>
+    <details><summary>Round by round</summary><ol>
+      ${H.map(r=>`<li><span class="${r.win?'ok':'no'}">${r.win?'✅':'❌'}</span> <b>${esc(r.phrase)}</b><small>${esc(S.teams[r.p]||'?')} · ${esc(r.cat)}${r.win&&r.by!=null?` · guessed by ${esc(S.teams[r.by]||'?')}`:''}</small></li>`).join("")}
+    </ol></details></div>`;
 }
 
 /* ---------------- Events ---------------- */
@@ -345,6 +391,7 @@ function readNames(){
 function finishRound(win, by){
   S.lastWin=win; S.lastBy=by;
   if(win){ S.scores[S.turn]++; if(S.solo && by!=null) S.scores[by]++; }
+  S.history.push({p:S.turn, phrase:S.phrase, cat:S.cat, win, by:by==null?null:by});
   S.step=4; render();
 }
 
@@ -367,7 +414,7 @@ document.addEventListener("click",e=>{
     case "delName": readNames(); S.teams.splice(+el.dataset.i,1); break;
     case "start":
       readNames();
-      S.target=+$("target").value; S.scores=S.teams.map(()=>0); S.turn=0; ctx(); newTurn(); break;
+      S.target=+$("target").value; S.scores=S.teams.map(()=>0); S.turn=0; S.history=[]; S.skips=0; ctx(); newTurn(); break;
     case "go": S.screen="play"; S.step=1; S.revealed=true; break;
     case "show": S.revealed=true; break;
     case "hide": S.revealed=false; break;
@@ -375,7 +422,7 @@ document.addEventListener("click",e=>{
     case "playO": if(S.original) play(S.original); return;
     case "playOR": if(S.originalRev) play(S.originalRev, null, S.slow?0.75:1); return;
     case "slow": S.slow=!S.slow; break;
-    case "skip": newTurn(); S.screen="play"; S.step=1; S.revealed=true; break;
+    case "skip": S.skips++; newTurn(); S.screen="play"; S.step=1; S.revealed=true; break;
     case "playMR": if(S.mimicRev) play(S.mimicRev); return;
     case "playM": if(S.mimic) play(S.mimic); return;
     case "playFreeO": if(S.free.orig) play(S.free.orig); return;
@@ -391,7 +438,7 @@ document.addEventListener("click",e=>{
       stopPlay();
       if(Math.max(...S.scores)>=S.target){ S.screen="win"; break; }
       S.turn=(S.turn+1)%S.teams.length; newTurn(); break;
-    case "again": S.scores=S.teams.map(()=>0); S.turn=0; newTurn(); break;
+    case "again": S.scores=S.teams.map(()=>0); S.turn=0; S.history=[]; S.skips=0; newTurn(); break;
     case "menu": stopPlay(); S.screen="setup"; break;
   }
   if(S.screen!=="setup") keepAwake();

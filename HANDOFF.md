@@ -1,6 +1,6 @@
 # HANDOFF — Backwards Talk
 
-Last updated: 15 Nov 2026. Scope: the Backwards Talk party game in `C:\dev\backwards-talk` — not any Agency/Frontstudio work.
+Last updated: 28 Nov 2026. Scope: the Backwards Talk party game in `C:\dev\backwards-talk` — not any Agency/Frontstudio work.
 
 ## Goal
 A reverse-audio party game Yusuf plays with family on his phone, hosted free on GitHub Pages. Done = it plays well on
@@ -9,7 +9,7 @@ his phone; further changes are whatever he asks for next.
 ## Current state
 - **Complete:** the game is live and working. On top of Yusuf's original file: Solo mode, up to 8 teams, a New card
   button, slow-mo reverse, Family & Home and Long Phrases categories, game saved across reloads, screen kept awake, and
-  four labelled replay clips on the result screen. Yusuf has played it on his Android phone (Chrome).
+  four labelled replay clips on the result screen, Phrases and Long Phrases at 100 each, and a Game review card on the winner screen (28 Nov). Yusuf has played it on his Android phone (Chrome).
 - **Not started:** nothing outstanding. Yusuf said "some are a bit odd" about certain cards but didn't say which ones.
 - **External side effects this phase:** created the public repo `ysidat59-star/backwards-talk`, enabled Pages
   (main, root, status "built"), and pushed every commit up to `0b4c128`, plus the README/HANDOFF commit.
